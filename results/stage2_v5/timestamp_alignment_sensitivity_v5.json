@@ -1,0 +1,466 @@
+{
+  "created_at": "2026-12-21T11:47:17+0800",
+  "zero_opfc_import_passed": true,
+  "raw_stream_audit": {
+    "Meteo_Terre_Sainte": {
+      "path": "/home/disheng/paper/26_op-fc/data/6_twinsolar/Data Files/Meteo_Terre_Sainte.txt",
+      "n_rows": 105120,
+      "head": "2021-01-01 00:10:00",
+      "tail": "2023-01-01 00:00:00",
+      "n_non_10min_steps": 0,
+      "n_duplicate_timestamps": 0,
+      "has_2023_01_01_00_00": true,
+      "columns": [
+        "GHI",
+        "BNI",
+        "DHI",
+        "DBT",
+        "RH",
+        "Ws10",
+        "Wd10",
+        "Patmo",
+        "Rainfall"
+      ]
+    },
+    "CROUS_load": {
+      "path": "/home/disheng/paper/26_op-fc/data/6_twinsolar/Data Files/load/CROUS_load.txt",
+      "n_rows": 105121,
+      "head": "2021-01-01 00:00:00",
+      "tail": "2023-01-01 00:00:00",
+      "n_non_10min_steps": 0,
+      "n_duplicate_timestamps": 0,
+      "has_2023_01_01_00_00": true,
+      "columns": [
+        "CROUS"
+      ]
+    },
+    "ESIROI_load": {
+      "path": "/home/disheng/paper/26_op-fc/data/6_twinsolar/Data Files/load/ESIROI_load.txt",
+      "n_rows": 105121,
+      "head": "2021-01-01 00:00:00",
+      "tail": "2023-01-01 00:00:00",
+      "n_non_10min_steps": 0,
+      "n_duplicate_timestamps": 0,
+      "has_2023_01_01_00_00": true,
+      "columns": [
+        "ESIROI_SEASOI"
+      ]
+    },
+    "IUT_load": {
+      "path": "/home/disheng/paper/26_op-fc/data/6_twinsolar/Data Files/load/IUT_load.txt",
+      "n_rows": 105120,
+      "head": "2021-01-01 00:00:00",
+      "tail": "2022-12-31 23:50:00",
+      "n_non_10min_steps": 0,
+      "n_duplicate_timestamps": 0,
+      "has_2023_01_01_00_00": false,
+      "columns": [
+        "Dpt_1_2",
+        "Dpt_3_4",
+        "ENERPOS",
+        "Total"
+      ]
+    },
+    "ESIROI_IUT2_HVAC": {
+      "path": "/home/disheng/paper/26_op-fc/data/6_twinsolar/Data Files/load/ESIROI_IUT2_HVAC.txt",
+      "n_rows": 81217,
+      "head": "2021-06-16 00:20:00",
+      "tail": "2022-12-31 23:50:00",
+      "n_non_10min_steps": 6,
+      "n_duplicate_timestamps": 0,
+      "has_2023_01_01_00_00": false,
+      "columns": [
+        "ESIROI_IUT2_GF"
+      ]
+    },
+    "Dpt_1_2_PV": {
+      "path": "/home/disheng/paper/26_op-fc/data/6_twinsolar/Data Files/pv/Dpt_1_2_PV.txt",
+      "n_rows": 105120,
+      "head": "2021-01-01 00:10:00",
+      "tail": "2023-01-01 00:00:00",
+      "n_non_10min_steps": 0,
+      "n_duplicate_timestamps": 0,
+      "has_2023_01_01_00_00": true,
+      "columns": [
+        "Dpt_1_2_Prod_kW"
+      ]
+    },
+    "ENERPOS_PV": {
+      "path": "/home/disheng/paper/26_op-fc/data/6_twinsolar/Data Files/pv/ENERPOS_PV.txt",
+      "n_rows": 105120,
+      "head": "2021-01-01 00:10:00",
+      "tail": "2023-01-01 00:00:00",
+      "n_non_10min_steps": 0,
+      "n_duplicate_timestamps": 0,
+      "has_2023_01_01_00_00": true,
+      "columns": [
+        "ENERPOS_Prod_kW"
+      ]
+    },
+    "ESIROI_PV": {
+      "path": "/home/disheng/paper/26_op-fc/data/6_twinsolar/Data Files/pv/ESIROI_PV.txt",
+      "n_rows": 105120,
+      "head": "2021-01-01 00:10:00",
+      "tail": "2023-01-01 00:00:00",
+      "n_non_10min_steps": 0,
+      "n_duplicate_timestamps": 0,
+      "has_2023_01_01_00_00": true,
+      "columns": [
+        "ESIROI_Prod_kW"
+      ]
+    }
+  },
+  "raw_vs_data_v3_equality": {
+    "CROUS_load.CROUS_vs_prep.CROUS": {
+      "n_common_rows": 105120,
+      "n_exact_equal": 105120,
+      "max_abs_diff": 0.0
+    },
+    "ESIROI_load.ESIROI_SEASOI_vs_prep.ESIROI_SEASOI": {
+      "n_common_rows": 105120,
+      "n_exact_equal": 105120,
+      "max_abs_diff": 0.0
+    },
+    "IUT_load.Total_vs_prep.Total": {
+      "n_common_rows": 105120,
+      "n_exact_equal": 105120,
+      "max_abs_diff": 0.0
+    },
+    "Meteo_Terre_Sainte.GHI_vs_prep.GHI": {
+      "n_common_rows": 105119,
+      "n_exact_equal": 105119,
+      "max_abs_diff": 0.0
+    },
+    "raw_sum_load_vs_sim_v3": {
+      "n_non_nan": 105120,
+      "max_abs_diff": 0.0,
+      "n_exact_equal": 105120
+    },
+    "raw_sum_pv_vs_sim_v3": {
+      "n_non_nan": 105119,
+      "max_abs_diff": 9.905135962518763,
+      "n_exact_equal": 102918
+    }
+  },
+  "n_tou_c_buy_changes_730d": 2920,
+  "n_h_t_changes_730d": 1460,
+  "deficit_lower_bound_check": {
+    "total_730d_start_kwh": 224.29978485849045,
+    "total_730d_tariff_shifted_kwh": 225.28978059605618,
+    "total_2022_start_kwh": 92.05522385672712,
+    "total_2022_tariff_shifted_kwh": 93.04521959429287,
+    "total_2022_52559_common_start_kwh": 92.05522385672712,
+    "total_2022_52559_common_tariff_shifted_kwh": 93.04521959429287,
+    "delta_2022_52559_common_kwh": 0.9899957375657493
+  },
+  "spot_timestamps": {
+    "2022-02-01 07:50:00": {
+      "L_t_kw": 280.0,
+      "p_pv_kw": 11.46675548691806,
+      "CROUS_raw_kw": 120.0,
+      "h_t_start_label": 0.0,
+      "h_t_end_label_shifted": 0.0,
+      "deficit_lb_start_kwh": 0.281633492514743,
+      "deficit_lb_shifted_kwh": 0.281633492514743,
+      "delta_deficit_lb_kwh": 0.0
+    },
+    "2022-02-01 08:00:00": {
+      "L_t_kw": 279.0,
+      "p_pv_kw": 11.08031123044674,
+      "CROUS_raw_kw": 135.0,
+      "h_t_start_label": 0.05,
+      "h_t_end_label_shifted": 0.0,
+      "deficit_lb_start_kwh": 0.0,
+      "deficit_lb_shifted_kwh": 0.17937420192662518,
+      "delta_deficit_lb_kwh": 0.17937420192662518
+    },
+    "2022-02-01 08:10:00": {
+      "L_t_kw": 269.0,
+      "p_pv_kw": 18.650242984288496,
+      "CROUS_raw_kw": 135.0,
+      "h_t_start_label": 0.05,
+      "h_t_end_label_shifted": 0.05,
+      "deficit_lb_start_kwh": 0.0,
+      "deficit_lb_shifted_kwh": 0.0,
+      "delta_deficit_lb_kwh": 0.0
+    },
+    "2022-03-08 07:50:00": {
+      "L_t_kw": 207.0,
+      "p_pv_kw": 8.733997405290236,
+      "CROUS_raw_kw": 37.0,
+      "h_t_start_label": 0.0,
+      "h_t_end_label_shifted": 0.0,
+      "deficit_lb_start_kwh": 0.0,
+      "deficit_lb_shifted_kwh": 0.0,
+      "delta_deficit_lb_kwh": 0.0
+    },
+    "2022-03-08 08:00:00": {
+      "L_t_kw": 279.0,
+      "p_pv_kw": 10.30198976797148,
+      "CROUS_raw_kw": 81.0,
+      "h_t_start_label": 0.05,
+      "h_t_end_label_shifted": 0.0,
+      "deficit_lb_start_kwh": 0.0,
+      "deficit_lb_shifted_kwh": 0.3090944456725045,
+      "delta_deficit_lb_kwh": 0.3090944456725045
+    },
+    "2022-03-08 08:10:00": {
+      "L_t_kw": 287.0,
+      "p_pv_kw": 11.23266876994845,
+      "CROUS_raw_kw": 88.0,
+      "h_t_start_label": 0.05,
+      "h_t_end_label_shifted": 0.05,
+      "deficit_lb_start_kwh": 0.0,
+      "deficit_lb_shifted_kwh": 0.0,
+      "delta_deficit_lb_kwh": 0.0
+    },
+    "2022-03-28 07:50:00": {
+      "L_t_kw": 342.0,
+      "p_pv_kw": 44.86502931702795,
+      "CROUS_raw_kw": 105.0,
+      "h_t_start_label": 0.0,
+      "h_t_end_label_shifted": 0.0,
+      "deficit_lb_start_kwh": 5.048587854163088,
+      "deficit_lb_shifted_kwh": 5.048587854163088,
+      "delta_deficit_lb_kwh": 0.0
+    },
+    "2022-03-28 08:00:00": {
+      "L_t_kw": 321.0,
+      "p_pv_kw": 51.14739390220691,
+      "CROUS_raw_kw": 94.0,
+      "h_t_start_label": 0.05,
+      "h_t_end_label_shifted": 0.0,
+      "deficit_lb_start_kwh": 0.0,
+      "deficit_lb_shifted_kwh": 0.5015270899666007,
+      "delta_deficit_lb_kwh": 0.5015270899666007
+    },
+    "2022-03-28 08:10:00": {
+      "L_t_kw": 277.0,
+      "p_pv_kw": 56.83790866542526,
+      "CROUS_raw_kw": 72.0,
+      "h_t_start_label": 0.05,
+      "h_t_end_label_shifted": 0.05,
+      "deficit_lb_start_kwh": 0.0,
+      "deficit_lb_shifted_kwh": 0.0,
+      "delta_deficit_lb_kwh": 0.0
+    },
+    "2022-03-02 13:00:00": {
+      "L_t_kw": 268.0,
+      "p_pv_kw": 47.1042109664681,
+      "CROUS_raw_kw": 64.0,
+      "h_t_start_label": 0.05,
+      "h_t_end_label_shifted": 0.05,
+      "deficit_lb_start_kwh": 0.0,
+      "deficit_lb_shifted_kwh": 0.0,
+      "delta_deficit_lb_kwh": 0.0
+    },
+    "2022-03-02 13:10:00": {
+      "L_t_kw": 215.0,
+      "p_pv_kw": 59.416314986002206,
+      "CROUS_raw_kw": 0.0,
+      "h_t_start_label": 0.05,
+      "h_t_end_label_shifted": 0.05,
+      "deficit_lb_start_kwh": 0.0,
+      "deficit_lb_shifted_kwh": 0.0,
+      "delta_deficit_lb_kwh": 0.0
+    },
+    "2022-03-02 13:20:00": {
+      "L_t_kw": 542.0,
+      "p_pv_kw": 79.28597036073452,
+      "CROUS_raw_kw": 322.0,
+      "h_t_start_label": 0.05,
+      "h_t_end_label_shifted": 0.05,
+      "deficit_lb_start_kwh": 28.128431013545327,
+      "deficit_lb_shifted_kwh": 28.128431013545327,
+      "delta_deficit_lb_kwh": 0.0
+    },
+    "2022-03-02 13:30:00": {
+      "L_t_kw": 319.0,
+      "p_pv_kw": 78.17113308692619,
+      "CROUS_raw_kw": 84.0,
+      "h_t_start_label": 0.05,
+      "h_t_end_label_shifted": 0.05,
+      "deficit_lb_start_kwh": 0.0,
+      "deficit_lb_shifted_kwh": 0.0,
+      "delta_deficit_lb_kwh": 0.0
+    },
+    "2022-12-31 23:40:00": {
+      "L_t_kw": 92.0,
+      "p_pv_kw": 0.0,
+      "CROUS_raw_kw": 22.0,
+      "h_t_start_label": 0.0,
+      "h_t_end_label_shifted": 0.0,
+      "deficit_lb_start_kwh": 0.0,
+      "deficit_lb_shifted_kwh": 0.0,
+      "delta_deficit_lb_kwh": 0.0
+    },
+    "2022-12-31 23:50:00": {
+      "L_t_kw": 93.0,
+      "p_pv_kw": 0.0,
+      "CROUS_raw_kw": 23.0,
+      "h_t_start_label": 0.0,
+      "h_t_end_label_shifted": 0.0,
+      "deficit_lb_start_kwh": 0.0,
+      "deficit_lb_shifted_kwh": 0.0,
+      "delta_deficit_lb_kwh": 0.0
+    }
+  },
+  "tail_2022_12_31_detail": {
+    "IUT_missing_at_shifted_2022_12_31_23_50": true,
+    "IUT_raw_2022_12_31_23_50": 41.0,
+    "CROUS_raw_2023_01_01_00_00": 23.0,
+    "ESIROI_raw_2023_01_01_00_00": 32.0,
+    "note": "In stream-shift (C), IUT Total ends at 2022-12-31 23:50 (maps to 23:40); slot 23:50 was forward-filled from 23:40 solely for this sensitivity check."
+  },
+  "oracle_729d": {
+    "A_baseline_v3": {
+      "label": "A_baseline_v3_start_label",
+      "n_days": 729,
+      "obj_mean_729d": -5854.164928083494,
+      "obj_mean_2022": -6934.620040180893,
+      "em_total_729d_kwh": 224.29978485866917,
+      "em_total_2022_kwh": 92.05522385683629,
+      "n_em_days_729d": 26,
+      "n_em_days_2022": 12,
+      "em_days_2022": [
+        "2022-02-01",
+        "2022-02-15",
+        "2022-02-16",
+        "2022-02-22",
+        "2022-02-24",
+        "2022-03-02",
+        "2022-03-04",
+        "2022-03-08",
+        "2022-03-22",
+        "2022-03-28",
+        "2022-03-29",
+        "2022-03-30"
+      ],
+      "curt_mean_2022_kwh": 302.0938524369437,
+      "shed_mean_2022_kwh": 12.016045489985546
+    },
+    "B_tariff_shed_shifted": {
+      "label": "B_tariff_shed_shifted_10m",
+      "n_days": 729,
+      "obj_mean_729d": -5866.649887643762,
+      "obj_mean_2022": -6928.57336993629,
+      "em_total_729d_kwh": 225.28978059606968,
+      "em_total_2022_kwh": 93.04521959433825,
+      "n_em_days_729d": 26,
+      "n_em_days_2022": 12,
+      "em_days_2022": [
+        "2022-02-01",
+        "2022-02-15",
+        "2022-02-16",
+        "2022-02-22",
+        "2022-02-24",
+        "2022-03-02",
+        "2022-03-04",
+        "2022-03-08",
+        "2022-03-22",
+        "2022-03-28",
+        "2022-03-29",
+        "2022-03-30"
+      ],
+      "curt_mean_2022_kwh": 303.30814609018495,
+      "shed_mean_2022_kwh": 11.934615460487207
+    },
+    "C_full_stream_shifted": {
+      "label": "C_full_stream_shifted_10m_iut_ffill_last",
+      "n_days": 729,
+      "obj_mean_729d": -6057.049198378133,
+      "obj_mean_2022": -6814.4736626231925,
+      "em_total_729d_kwh": 225.28940492954686,
+      "em_total_2022_kwh": 93.04521959441941,
+      "n_em_days_729d": 26,
+      "n_em_days_2022": 12,
+      "em_days_2022": [
+        "2022-02-01",
+        "2022-02-15",
+        "2022-02-16",
+        "2022-02-22",
+        "2022-02-24",
+        "2022-03-02",
+        "2022-03-04",
+        "2022-03-08",
+        "2022-03-22",
+        "2022-03-28",
+        "2022-03-29",
+        "2022-03-30"
+      ],
+      "curt_mean_2022_kwh": 303.0894178335035,
+      "shed_mean_2022_kwh": 11.896571711819412
+    }
+  },
+  "diffs": {
+    "B_minus_A": {
+      "delta_obj_mean_729d": -12.484959560269024,
+      "delta_obj_max_abs_729d": 2761.7674155033965,
+      "delta_obj_mean_2022": 6.046670244601987,
+      "delta_obj_max_abs_2022": 2761.7674155033965,
+      "delta_em_total_729d_kwh": 0.9899957374005139,
+      "delta_em_total_2022_kwh": 0.9899957375019506,
+      "n_days_em_changed_gt_1e4": 3,
+      "top_em_changed_days": [
+        {
+          "date": "2022-03-28",
+          "em_A_kwh": 5.048587854163235,
+          "em_other_kwh": 5.550114944129076,
+          "delta_kwh": 0.5015270899658413
+        },
+        {
+          "date": "2022-03-08",
+          "em_A_kwh": 2.1907148951786963,
+          "em_other_kwh": 2.499809340848661,
+          "delta_kwh": 0.30909444566996447
+        },
+        {
+          "date": "2022-02-01",
+          "em_A_kwh": 1.2221747231794755,
+          "em_other_kwh": 1.4015489251097508,
+          "delta_kwh": 0.1793742019302753
+        }
+      ],
+      "new_em_days": [],
+      "lost_em_days": []
+    },
+    "C_minus_A": {
+      "delta_obj_mean_729d": -202.8842702946401,
+      "delta_obj_max_abs_729d": 24059.79796708886,
+      "delta_obj_mean_2022": 120.14637755770028,
+      "delta_obj_max_abs_2022": 13466.673912218288,
+      "delta_em_total_729d_kwh": 0.9896200708777005,
+      "delta_em_total_2022_kwh": 0.9899957375831107,
+      "n_days_em_changed_gt_1e4": 4,
+      "top_em_changed_days": [
+        {
+          "date": "2022-03-28",
+          "em_A_kwh": 5.048587854163235,
+          "em_other_kwh": 5.550114944129723,
+          "delta_kwh": 0.5015270899664879
+        },
+        {
+          "date": "2022-03-08",
+          "em_A_kwh": 2.1907148951786963,
+          "em_other_kwh": 2.4998093408562974,
+          "delta_kwh": 0.309094445677601
+        },
+        {
+          "date": "2022-02-01",
+          "em_A_kwh": 1.2221747231794755,
+          "em_other_kwh": 1.4015489251767028,
+          "delta_kwh": 0.1793742019972273
+        },
+        {
+          "date": "2021-02-18",
+          "em_A_kwh": 1.9764862514193748,
+          "em_other_kwh": 1.9761105847526919,
+          "delta_kwh": -0.0003756666666829833
+        }
+      ],
+      "new_em_days": [],
+      "lost_em_days": []
+    }
+  },
+  "wall_sec": 218.83715765899979
+}

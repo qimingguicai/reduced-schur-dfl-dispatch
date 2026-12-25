@@ -1,0 +1,78 @@
+{
+  "protocol": "stratified",
+  "regime": "nom_lte1.0_eq1e-4",
+  "lte_scale": 1.0,
+  "eps_quad": 0.0001,
+  "stride": 2,
+  "seed": 43,
+  "n_train": 3058,
+  "n_val": 436,
+  "n_test": 886,
+  "oracle_audit": {
+    "n_valid": 4380,
+    "n_total": 4380,
+    "oracle_unreg_kkt_sing_pct": 72.87671232876713,
+    "oracle_weak_hours_pct": 70.79908675799086,
+    "oracle_weak_mean": 0.8858447488584474,
+    "oracle_bind_pre_mean": 0.09223744292237443,
+    "oracle_bind_n1_mean": 2.760958904109589,
+    "oracle_shed_hours": 0,
+    "n_rt_patterns_cached": 18
+  },
+  "oracle_sing_test_pct": 75.62076749435666,
+  "raw_da_test": {
+    "n_ok": 886,
+    "n_fail": 0,
+    "n_tot": 886,
+    "regret_mean": 3448.131328068047,
+    "regret_median": 1365.0080433392368,
+    "regret_top10": 15976.619136092426,
+    "regret_top1": 26907.41681762981,
+    "mse_std": 0.20124791960775654,
+    "phys": {
+      "curt_mw_mean": 192.00206609895457,
+      "shed_mw_mean": 5.900841134185094e-12,
+      "shed_hours": 0,
+      "shed_mw_total": 5.228145244887993e-09,
+      "max_pre_load_max": 1.0000000058855478,
+      "max_n1_load_max": 1.0000002235623613,
+      "n_bind_pre_mean": 0.08690744920993228,
+      "n_bind_n1_mean": 2.2381489841986455
+    }
+  },
+  "stage1_val": {
+    "n_ok": 436,
+    "n_fail": 0,
+    "n_tot": 436,
+    "regret_mean": 2414.7768464840788,
+    "regret_median": 889.7092502505184,
+    "regret_top10": 10608.490209005207,
+    "regret_top1": 17418.046864264263,
+    "mse_std": 0.14626446963632864
+  },
+  "stage1_test": {
+    "n_ok": 885,
+    "n_fail": 1,
+    "n_tot": 886,
+    "regret_mean": 2793.5066848260267,
+    "regret_median": 1143.7886097657029,
+    "regret_top10": 12562.338233171546,
+    "regret_top1": 20140.48196992892,
+    "mse_std": 0.14675134630915893,
+    "phys": {
+      "curt_mw_mean": 181.73255720502775,
+      "shed_mw_mean": 6.0980310185355175e-12,
+      "shed_hours": 0,
+      "shed_mw_total": 5.396757451403933e-09,
+      "max_pre_load_max": 1.0000000220536223,
+      "max_n1_load_max": 1.0000040305264077,
+      "n_bind_pre_mean": 0.09378531073446328,
+      "n_bind_n1_mean": 2.4259887005649716
+    }
+  },
+  "ckpt_path": "C:\\paper\\26_next_paper\\results\\route_b_final_v1\\stratified_nom_lte1.0_eq1e-4\\stage1\\stage1_s43.pt",
+  "ckpt_sha256": "e7404f1ce71c44f44848a8d32599dc35db4592d79b30cabf0c6cf1e6d6d5fa5b",
+  "vec_npz": "C:\\paper\\26_next_paper\\results\\route_b_final_v1\\stratified_nom_lte1.0_eq1e-4\\stage1\\stage1_s43_test_vec.npz",
+  "zero_opfc_import_passed": true,
+  "wall_sec": 81.16626430000179
+}

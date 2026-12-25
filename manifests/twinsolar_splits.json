@@ -1,0 +1,20 @@
+{
+  "source_dataset": "https://github.com/Laboratoire-PIMENT/TwInSolar_consolidated_data",
+  "n_calendar_days": 730,
+  "n_target_operating_days": 729,
+  "first_target_day": "2021-01-02",
+  "last_target_day": "2022-12-31",
+  "chrono_lag_and_obs": {
+    "n_train": 303,
+    "n_val": 61,
+    "n_test": 365,
+    "test_year": 2022,
+    "n_test_deficit_days": 12
+  },
+  "monthly_stratified_obs": {
+    "n_train": 515,
+    "n_val": 72,
+    "n_test": 142,
+    "n_test_deficit_days": 6
+  }
+}

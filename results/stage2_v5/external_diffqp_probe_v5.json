@@ -1,0 +1,892 @@
+{
+  "created_at": "2026-12-21T12:01:08+0800",
+  "zero_opfc_import_passed": true,
+  "env": {
+    "python": "3.12.13",
+    "venv": "/tmp/v5_diffqp_env",
+    "timeout_sec_per_day": 60.0
+  },
+  "api_compatibility_notes": {
+    "optnet_qpth": "Dense PDIPM KKT solver (QPFunction); accepts (Q, q, G, h, A, b) on CPU/GPU float64; does NOT exploit sparsity.",
+    "dqp_official": "Official cwmagoon/dQP (NeurIPS 2025, arXiv:2410.06324); accepts sparse CSC (Q, q, G, h, A, b) with Gurobi forward + reduced active-set KKT backward (falls back to scipy LSQ when weakly active or nEq_reduce > n).",
+    "dxpp_official": "Official mmmmmmlinghu/dXPP (ICML 2026); accepts sparse CSC (Q, q, G, h, A, b) with Gurobi forward + penalty-smoothed full primal Hessian backward (H = Q + G_act^T W_ineq G_act + A^T W_eq A; beta=1e-4, penalty_coeff=10.0)."
+  },
+  "toy_24h_accuracy": {
+    "dims": {
+      "n": 72,
+      "p": 24,
+      "m": 96
+    },
+    "fd_grad_norm": 3.924549309020989,
+    "solvers": {
+      "hard_kkt_raw": {
+        "solver": "hard_kkt_raw",
+        "status": "ok",
+        "error": null,
+        "n": 72,
+        "p": 24,
+        "m": 96,
+        "fwd_sec": 0.0025509080005576834,
+        "bwd_sec": 0.0009373380016768351,
+        "total_sec": 0.0034882460022345185,
+        "peak_rss_mib": 323.03515625,
+        "peak_vram_mib": 0.0,
+        "extra": {
+          "n_active": 48,
+          "note": "Generic sparse reduced KKT (scipy SPLU on active rows)"
+        },
+        "obj": 4234.057643059825,
+        "abs_delta_obj_vs_gurobi": 0.0,
+        "rel_delta_x_vs_gurobi": 0.0,
+        "grad_norm": 3.924549309272729,
+        "subprocess_wall_sec": 1.1126942729970324,
+        "grad_cosine_vs_fd": 1.0,
+        "grad_max_abs_err_vs_fd": 6.481118974832611e-10,
+        "grad_rel_err_vs_fd": 3.346684325195794e-10
+      },
+      "sparse_soft": {
+        "solver": "sparse_soft",
+        "status": "ok",
+        "error": null,
+        "n": 72,
+        "p": 24,
+        "m": 96,
+        "fwd_sec": 0.0025297419997514226,
+        "bwd_sec": 0.0012234879977768287,
+        "total_sec": 0.0037532299975282513,
+        "peak_rss_mib": 323.03515625,
+        "peak_vram_mib": 0.0,
+        "extra": {
+          "n_cand": 48
+        },
+        "obj": 4234.057643059825,
+        "abs_delta_obj_vs_gurobi": 0.0,
+        "rel_delta_x_vs_gurobi": 0.0,
+        "grad_norm": 3.9245493092386057,
+        "subprocess_wall_sec": 1.1691864609965705,
+        "grad_cosine_vs_fd": 0.9999999999999999,
+        "grad_max_abs_err_vs_fd": 6.654104212078238e-10,
+        "grad_rel_err_vs_fd": 3.36268409208691e-10
+      },
+      "optnet_qpth": {
+        "solver": "optnet_qpth",
+        "status": "ok",
+        "error": null,
+        "n": 72,
+        "p": 24,
+        "m": 96,
+        "fwd_sec": 0.01510298700304702,
+        "bwd_sec": 0.0026109629980055615,
+        "total_sec": 0.01771395000105258,
+        "peak_rss_mib": 323.03515625,
+        "peak_vram_mib": 0.0,
+        "extra": {
+          "device": "cpu_float64",
+          "max_iter": 25
+        },
+        "obj": 4234.057643323317,
+        "abs_delta_obj_vs_gurobi": 2.6349243853474036e-07,
+        "rel_delta_x_vs_gurobi": 1.1977469589216115e-10,
+        "grad_norm": 3.924549307728788,
+        "subprocess_wall_sec": 1.1182829640019918,
+        "grad_cosine_vs_fd": 1.0,
+        "grad_max_abs_err_vs_fd": 1.167740126817307e-09,
+        "grad_rel_err_vs_fd": 5.744295458751035e-10
+      },
+      "dqp_official": {
+        "solver": "dqp_official",
+        "status": "ok",
+        "error": null,
+        "n": 72,
+        "p": 24,
+        "m": 96,
+        "fwd_sec": 0.004257341999618802,
+        "bwd_sec": 0.0009774379941518418,
+        "total_sec": 0.005234779993770644,
+        "peak_rss_mib": 379.44921875,
+        "peak_vram_mib": 0.0,
+        "extra": {
+          "n_active": 48,
+          "non_differentiable_lsq_fallback": false,
+          "stdout_tail": "Set parameter Username\nSet parameter LicenseID to value 2824393\nAcademic license - for non-commercial use only - expires 2027-05-20\n"
+        },
+        "obj": 4234.057643176703,
+        "abs_delta_obj_vs_gurobi": 1.1687825463013723e-07,
+        "rel_delta_x_vs_gurobi": 5.838704284475422e-11,
+        "grad_norm": 3.924549309272729,
+        "subprocess_wall_sec": 1.4188356080048834,
+        "grad_cosine_vs_fd": 1.0,
+        "grad_max_abs_err_vs_fd": 6.481118974832611e-10,
+        "grad_rel_err_vs_fd": 3.346684325195794e-10
+      },
+      "dxpp_official": {
+        "solver": "dxpp_official",
+        "status": "ok",
+        "error": null,
+        "n": 72,
+        "p": 24,
+        "m": 96,
+        "fwd_sec": 0.0036468620019149967,
+        "bwd_sec": 0.0009923870020429604,
+        "total_sec": 0.004639249003957957,
+        "peak_rss_mib": 323.03515625,
+        "peak_vram_mib": 0.0,
+        "extra": {
+          "beta": 0.0001,
+          "penalty_coeff": 10.0,
+          "stdout_tail": "Set parameter Username\nSet parameter LicenseID to value 2824393\nAcademic license - for non-commercial use only - expires 2027-05-20\n"
+        },
+        "obj": 4234.057643176703,
+        "abs_delta_obj_vs_gurobi": 1.1687825463013723e-07,
+        "rel_delta_x_vs_gurobi": 5.838704284475422e-11,
+        "grad_norm": 3.9245491996999387,
+        "subprocess_wall_sec": 1.050892589999421,
+        "grad_cosine_vs_fd": 0.9999999999999999,
+        "grad_max_abs_err_vs_fd": 5.528352264860814e-08,
+        "grad_rel_err_vs_fd": 3.4111235498781564e-08
+      }
+    }
+  },
+  "microgrid_144slot_5days": {
+    "2022-02-12": {
+      "date": "2022-02-12",
+      "n_present": 2,
+      "dims": {
+        "n": 1442,
+        "p": 596,
+        "m": 2129
+      },
+      "ev_elim_production_timing": {
+        "one_time_eq_and_sdiag_factor_sec": 0.2282037639961345,
+        "ev_elim_hard_kkt_bwd_sec": 0.1707660520041827,
+        "ev_elim_sparse_soft_bwd_sec": 0.2816876999931992,
+        "ev_elim_sparse_soft_n_cand": 805,
+        "ev_elim_sparse_soft_n_cand_base": 782,
+        "ev_elim_hard_kkt_grad_norm": 4.410739042675246,
+        "ev_elim_sparse_soft_grad_norm": 4.412709683958321,
+        "ev_sparse_vs_ev_hard_cosine": 0.9999950564961692
+      },
+      "solvers": {
+        "hard_kkt_raw": {
+          "solver": "hard_kkt_raw",
+          "status": "error",
+          "error": "RuntimeError: Factor is exactly singular",
+          "n": 1442,
+          "p": 596,
+          "m": 2129,
+          "fwd_sec": 0.03866451200156007,
+          "bwd_sec": 0.0,
+          "total_sec": 0.03866451200156007,
+          "peak_rss_mib": 510.06640625,
+          "peak_vram_mib": 0.0,
+          "extra": {},
+          "subprocess_wall_sec": 1.2494239649968222
+        },
+        "sparse_soft": {
+          "solver": "sparse_soft",
+          "status": "ok",
+          "error": null,
+          "n": 1442,
+          "p": 596,
+          "m": 2129,
+          "fwd_sec": 0.06083216900151456,
+          "bwd_sec": 0.544904349000717,
+          "total_sec": 0.6057365180022316,
+          "peak_rss_mib": 510.06640625,
+          "peak_vram_mib": 0.0,
+          "extra": {
+            "n_cand": 617
+          },
+          "obj": -5847.607259011927,
+          "abs_delta_obj_vs_gurobi": 3.6925484891980886e-10,
+          "rel_delta_x_vs_gurobi": 0.0,
+          "grad_norm": 4.410937361371171,
+          "subprocess_wall_sec": 1.8377439819960273,
+          "grad_cosine_vs_ev_hard_kkt": 0.999999999296505,
+          "grad_rel_err_vs_ev_hard_kkt": 5.8555073762053964e-05,
+          "grad_cosine_vs_ev_sparse_soft": 0.9999950453404639
+        },
+        "optnet_qpth": {
+          "solver": "optnet_qpth",
+          "status": "ok",
+          "error": null,
+          "n": 1442,
+          "p": 596,
+          "m": 2129,
+          "fwd_sec": 2.1473694700034685,
+          "bwd_sec": 0.11595992799993837,
+          "total_sec": 2.263329398003407,
+          "peak_rss_mib": 629.51171875,
+          "peak_vram_mib": 0.0,
+          "extra": {
+            "device": "cpu_float64",
+            "max_iter": 25
+          },
+          "obj": -5842.749167703623,
+          "abs_delta_obj_vs_gurobi": 4.858091307934956,
+          "rel_delta_x_vs_gurobi": 0.002086200263152607,
+          "grad_norm": 38026035142279.22,
+          "subprocess_wall_sec": 3.40544985300221,
+          "grad_cosine_vs_ev_hard_kkt": 1.5552867658589452e-13,
+          "grad_rel_err_vs_ev_hard_kkt": 8621238929432.398,
+          "grad_cosine_vs_ev_sparse_soft": 1.5553150584887698e-13
+        },
+        "dqp_official": {
+          "solver": "dqp_official",
+          "status": "ok",
+          "error": null,
+          "n": 1442,
+          "p": 596,
+          "m": 2129,
+          "fwd_sec": 0.02364620599837508,
+          "bwd_sec": 0.026906081999186426,
+          "total_sec": 0.05055228799756151,
+          "peak_rss_mib": 510.06640625,
+          "peak_vram_mib": 0.0,
+          "extra": {
+            "n_active": 540,
+            "non_differentiable_lsq_fallback": true,
+            "stdout_tail": "Set parameter Username\nSet parameter LicenseID to value 2824393\nAcademic license - for non-commercial use only - expires 2027-05-20\nLinear solve failed. Back-propagate using least-squares:  Exception('Weakly active anticipated. Back-propagate using least-squares.')\nUse QP solver to solve least-squares. Users can change solver and tolerances on L1135.\nLSQ residual: 0.053475451157186986\n"
+          },
+          "obj": -5847.607257570466,
+          "abs_delta_obj_vs_gurobi": 1.4410925359698012e-06,
+          "rel_delta_x_vs_gurobi": 4.466933856721897e-07,
+          "grad_norm": 2.786060544847325,
+          "subprocess_wall_sec": 1.546124309003062,
+          "grad_cosine_vs_ev_hard_kkt": 0.9143500856524606,
+          "grad_rel_err_vs_ev_hard_kkt": 0.49384314395611767,
+          "grad_cosine_vs_ev_sparse_soft": 0.9145120423713724
+        },
+        "dxpp_official": {
+          "solver": "dxpp_official",
+          "status": "ok",
+          "error": null,
+          "n": 1442,
+          "p": 596,
+          "m": 2129,
+          "fwd_sec": 0.01899961299932329,
+          "bwd_sec": 0.002471186002367176,
+          "total_sec": 0.021470799001690466,
+          "peak_rss_mib": 510.06640625,
+          "peak_vram_mib": 0.0,
+          "extra": {
+            "beta": 0.0001,
+            "penalty_coeff": 10.0,
+            "stdout_tail": "Set parameter Username\nSet parameter LicenseID to value 2824393\nAcademic license - for non-commercial use only - expires 2027-05-20\n"
+          },
+          "obj": -5847.607257570466,
+          "abs_delta_obj_vs_gurobi": 1.4410925359698012e-06,
+          "rel_delta_x_vs_gurobi": 4.466933856721897e-07,
+          "grad_norm": 3.575029485066821,
+          "subprocess_wall_sec": 1.1594175240024924,
+          "grad_cosine_vs_ev_hard_kkt": 0.9469299835469717,
+          "grad_rel_err_vs_ev_hard_kkt": 0.34918331042082323,
+          "grad_cosine_vs_ev_sparse_soft": 0.947057512034736
+        }
+      },
+      "central_fd_spot_check": {
+        "n_slots_requested": 12,
+        "n_slots_ok": 9,
+        "slot_indices": [
+          7,
+          9,
+          126,
+          18,
+          30,
+          134,
+          185,
+          41,
+          129
+        ],
+        "skipped_slots": [
+          {
+            "slot": 152,
+            "st_p": "optimal",
+            "st_m": "failed"
+          },
+          {
+            "slot": 151,
+            "st_p": "optimal",
+            "st_m": "failed"
+          },
+          {
+            "slot": 273,
+            "st_p": "optimal",
+            "st_m": "failed"
+          }
+        ],
+        "eps": 0.001,
+        "fd_norm_slots": 3.214843328195868,
+        "per_solver_cosine_vs_fd": {
+          "ev_elim_hard_kkt": 0.9999999995652695,
+          "ev_elim_sparse_soft": 0.9999959965335414,
+          "sparse_soft": 0.9999999999734367,
+          "optnet_qpth": 0.7871388549311011,
+          "dqp_official": 0.9852754375982089,
+          "dxpp_official": 0.999999999999953
+        },
+        "per_solver_rel_err_vs_fd": {
+          "ev_elim_hard_kkt": 5.160625606839744e-05,
+          "ev_elim_sparse_soft": 0.002950266983146312,
+          "sparse_soft": 7.425547886821927e-06,
+          "optnet_qpth": 1.4785203398528912,
+          "dqp_official": 0.2834261632196236,
+          "dxpp_official": 3.1104647350990366e-07
+        }
+      }
+    },
+    "2021-12-18": {
+      "date": "2021-12-18",
+      "n_present": 10,
+      "dims": {
+        "n": 1666,
+        "p": 596,
+        "m": 2593
+      },
+      "ev_elim_production_timing": {
+        "one_time_eq_and_sdiag_factor_sec": 0.1795279779980774,
+        "ev_elim_hard_kkt_bwd_sec": 0.18324817800021265,
+        "ev_elim_sparse_soft_bwd_sec": 0.24705892300698906,
+        "ev_elim_sparse_soft_n_cand": 1088,
+        "ev_elim_sparse_soft_n_cand_base": 796,
+        "ev_elim_hard_kkt_grad_norm": 1.5944361510948764,
+        "ev_elim_sparse_soft_grad_norm": 1.5982571523389508,
+        "ev_sparse_vs_ev_hard_cosine": 0.999981722301981
+      },
+      "solvers": {
+        "hard_kkt_raw": {
+          "solver": "hard_kkt_raw",
+          "status": "error",
+          "error": "RuntimeError: Factor is exactly singular",
+          "n": 1666,
+          "p": 596,
+          "m": 2593,
+          "fwd_sec": 0.031366676004836336,
+          "bwd_sec": 0.0,
+          "total_sec": 0.031366676004836336,
+          "peak_rss_mib": 549.25,
+          "peak_vram_mib": 0.0,
+          "extra": {},
+          "subprocess_wall_sec": 1.2424915349984076
+        },
+        "sparse_soft": {
+          "solver": "sparse_soft",
+          "status": "ok",
+          "error": null,
+          "n": 1666,
+          "p": 596,
+          "m": 2593,
+          "fwd_sec": 0.03872232099820394,
+          "bwd_sec": 0.6286737050031661,
+          "total_sec": 0.66739602600137,
+          "peak_rss_mib": 549.25,
+          "peak_vram_mib": 0.0,
+          "extra": {
+            "n_cand": 675
+          },
+          "obj": -5801.186365041902,
+          "abs_delta_obj_vs_gurobi": 1.2726559361908585e-08,
+          "rel_delta_x_vs_gurobi": 0.0,
+          "grad_norm": 1.5944511918444297,
+          "subprocess_wall_sec": 1.8911613550008042,
+          "grad_cosine_vs_ev_hard_kkt": 0.9999999999289326,
+          "grad_rel_err_vs_ev_hard_kkt": 1.5202724393179602e-05,
+          "grad_cosine_vs_ev_sparse_soft": 0.9999817565386476
+        },
+        "optnet_qpth": {
+          "solver": "optnet_qpth",
+          "status": "ok",
+          "error": null,
+          "n": 1666,
+          "p": 596,
+          "m": 2593,
+          "fwd_sec": 3.0387262019939953,
+          "bwd_sec": 0.16711710799427237,
+          "total_sec": 3.2058433099882677,
+          "peak_rss_mib": 790.72265625,
+          "peak_vram_mib": 0.0,
+          "extra": {
+            "device": "cpu_float64",
+            "max_iter": 25
+          },
+          "obj": -5702.140654623277,
+          "abs_delta_obj_vs_gurobi": 99.04571040589781,
+          "rel_delta_x_vs_gurobi": 0.043623423865086504,
+          "grad_norm": 1.1937003024333532,
+          "subprocess_wall_sec": 4.2897534939984325,
+          "grad_cosine_vs_ev_hard_kkt": 0.9012047812585251,
+          "grad_rel_err_vs_ev_hard_kkt": 0.4594540130230057,
+          "grad_cosine_vs_ev_sparse_soft": 0.9013624386694775
+        },
+        "dqp_official": {
+          "solver": "dqp_official",
+          "status": "ok",
+          "error": null,
+          "n": 1666,
+          "p": 596,
+          "m": 2593,
+          "fwd_sec": 0.024567498003307264,
+          "bwd_sec": 0.05995777800126234,
+          "total_sec": 0.0845252760045696,
+          "peak_rss_mib": 549.25,
+          "peak_vram_mib": 0.0,
+          "extra": {
+            "n_active": 588,
+            "non_differentiable_lsq_fallback": true,
+            "stdout_tail": "Set parameter Username\nSet parameter LicenseID to value 2824393\nAcademic license - for non-commercial use only - expires 2027-05-20\nLinear solve failed. Back-propagate using least-squares:  Exception('Weakly active anticipated. Back-propagate using least-squares.')\nUse QP solver to solve least-squares. Users can change solver and tolerances on L1135.\nLSQ residual: 0.056286550949696035\n"
+          },
+          "obj": -5801.186362400784,
+          "abs_delta_obj_vs_gurobi": 2.6283914849045686e-06,
+          "rel_delta_x_vs_gurobi": 7.4960334434486015e-06,
+          "grad_norm": 1.2082173951909418,
+          "subprocess_wall_sec": 1.516439821003587,
+          "grad_cosine_vs_ev_hard_kkt": 0.9398916440294358,
+          "grad_rel_err_vs_ev_hard_kkt": 0.38700341739392247,
+          "grad_cosine_vs_ev_sparse_soft": 0.9397581262702883
+        },
+        "dxpp_official": {
+          "solver": "dxpp_official",
+          "status": "ok",
+          "error": null,
+          "n": 1666,
+          "p": 596,
+          "m": 2593,
+          "fwd_sec": 0.025809692000621,
+          "bwd_sec": 0.004434205002326053,
+          "total_sec": 0.03024389700294705,
+          "peak_rss_mib": 549.25,
+          "peak_vram_mib": 0.0,
+          "extra": {
+            "beta": 0.0001,
+            "penalty_coeff": 10.0,
+            "stdout_tail": "Set parameter Username\nSet parameter LicenseID to value 2824393\nAcademic license - for non-commercial use only - expires 2027-05-20\n"
+          },
+          "obj": -5801.186362400784,
+          "abs_delta_obj_vs_gurobi": 2.6283914849045686e-06,
+          "rel_delta_x_vs_gurobi": 7.4960334434486015e-06,
+          "grad_norm": 1.4805293490723919,
+          "subprocess_wall_sec": 1.0859737689970643,
+          "grad_cosine_vs_ev_hard_kkt": 0.9677287223183455,
+          "grad_rel_err_vs_ev_hard_kkt": 0.2550202398468554,
+          "grad_cosine_vs_ev_sparse_soft": 0.9676823278200088
+        }
+      },
+      "central_fd_spot_check": null
+    },
+    "2021-12-31": {
+      "date": "2021-12-31",
+      "n_present": 15,
+      "dims": {
+        "n": 2172,
+        "p": 596,
+        "m": 3615
+      },
+      "ev_elim_production_timing": {
+        "one_time_eq_and_sdiag_factor_sec": 0.17455414700089023,
+        "ev_elim_hard_kkt_bwd_sec": 0.19517854000150692,
+        "ev_elim_sparse_soft_bwd_sec": 0.21677807699597906,
+        "ev_elim_sparse_soft_n_cand": 1834,
+        "ev_elim_sparse_soft_n_cand_base": 856,
+        "ev_elim_hard_kkt_grad_norm": 0.6385917855174221,
+        "ev_elim_sparse_soft_grad_norm": 0.6390236994545727,
+        "ev_sparse_vs_ev_hard_cosine": 0.9999827522511632
+      },
+      "solvers": {
+        "hard_kkt_raw": {
+          "solver": "hard_kkt_raw",
+          "status": "error",
+          "error": "RuntimeError: Factor is exactly singular",
+          "n": 2172,
+          "p": 596,
+          "m": 3615,
+          "fwd_sec": 0.04608590999851003,
+          "bwd_sec": 0.0,
+          "total_sec": 0.04608590999851003,
+          "peak_rss_mib": 579.65234375,
+          "peak_vram_mib": 0.0,
+          "extra": {},
+          "subprocess_wall_sec": 1.3344316430011531
+        },
+        "sparse_soft": {
+          "solver": "sparse_soft",
+          "status": "ok",
+          "error": null,
+          "n": 2172,
+          "p": 596,
+          "m": 3615,
+          "fwd_sec": 0.04009634300018661,
+          "bwd_sec": 1.3468478770009824,
+          "total_sec": 1.386944220001169,
+          "peak_rss_mib": 579.65234375,
+          "peak_vram_mib": 0.0,
+          "extra": {
+            "n_cand": 695
+          },
+          "obj": -9337.243865422011,
+          "abs_delta_obj_vs_gurobi": 8.185452315956354e-11,
+          "rel_delta_x_vs_gurobi": 0.0,
+          "grad_norm": 0.6386091548461705,
+          "subprocess_wall_sec": 2.57796713100106,
+          "grad_cosine_vs_ev_hard_kkt": 0.9999999996261104,
+          "grad_rel_err_vs_ev_hard_kkt": 3.856951794993295e-05,
+          "grad_cosine_vs_ev_sparse_soft": 0.9999828197447403
+        },
+        "optnet_qpth": {
+          "solver": "optnet_qpth",
+          "status": "ok",
+          "error": null,
+          "n": 2172,
+          "p": 596,
+          "m": 3615,
+          "fwd_sec": 7.963187917994219,
+          "bwd_sec": 0.3413755729998229,
+          "total_sec": 8.304563490994042,
+          "peak_rss_mib": 1191.19921875,
+          "peak_vram_mib": 0.0,
+          "extra": {
+            "device": "cpu_float64",
+            "max_iter": 25
+          },
+          "obj": -9293.304787588613,
+          "abs_delta_obj_vs_gurobi": 43.93907783348004,
+          "rel_delta_x_vs_gurobi": 0.049387975040763116,
+          "grad_norm": 0.4218249059318282,
+          "subprocess_wall_sec": 9.378600328003813,
+          "grad_cosine_vs_ev_hard_kkt": 0.5912650413996948,
+          "grad_rel_err_vs_ev_hard_kkt": 0.8094484106133004,
+          "grad_cosine_vs_ev_sparse_soft": 0.5920476989296766
+        },
+        "dqp_official": {
+          "solver": "dqp_official",
+          "status": "ok",
+          "error": null,
+          "n": 2172,
+          "p": 596,
+          "m": 3615,
+          "fwd_sec": 0.03645238999888534,
+          "bwd_sec": 0.06980855400615837,
+          "total_sec": 0.10626094400504371,
+          "peak_rss_mib": 579.65234375,
+          "peak_vram_mib": 0.0,
+          "extra": {
+            "n_active": 553,
+            "non_differentiable_lsq_fallback": true,
+            "stdout_tail": "Set parameter Username\nSet parameter LicenseID to value 2824393\nAcademic license - for non-commercial use only - expires 2027-05-20\nLinear solve failed. Back-propagate using least-squares:  Exception('Weakly active anticipated. Back-propagate using least-squares.')\nUse QP solver to solve least-squares. Users can change solver and tolerances on L1135.\nLSQ residual: 0.031853474231896384\n"
+          },
+          "obj": -9337.24386163218,
+          "abs_delta_obj_vs_gurobi": 3.7899135350016877e-06,
+          "rel_delta_x_vs_gurobi": 2.7580983521461603e-05,
+          "grad_norm": 0.5106661973000575,
+          "subprocess_wall_sec": 1.525136919997749,
+          "grad_cosine_vs_ev_hard_kkt": 0.9217366416913165,
+          "grad_rel_err_vs_ev_hard_kkt": 0.40657162808445296,
+          "grad_cosine_vs_ev_sparse_soft": 0.9217528016652864
+        },
+        "dxpp_official": {
+          "solver": "dxpp_official",
+          "status": "ok",
+          "error": null,
+          "n": 2172,
+          "p": 596,
+          "m": 3615,
+          "fwd_sec": 0.030718710004293825,
+          "bwd_sec": 0.02181780299724778,
+          "total_sec": 0.05253651300154161,
+          "peak_rss_mib": 579.65234375,
+          "peak_vram_mib": 0.0,
+          "extra": {
+            "beta": 0.0001,
+            "penalty_coeff": 10.0,
+            "stdout_tail": "Set parameter Username\nSet parameter LicenseID to value 2824393\nAcademic license - for non-commercial use only - expires 2027-05-20\n"
+          },
+          "obj": -9337.24386163218,
+          "abs_delta_obj_vs_gurobi": 3.7899135350016877e-06,
+          "rel_delta_x_vs_gurobi": 2.7580983521461603e-05,
+          "grad_norm": 0.5563215190358863,
+          "subprocess_wall_sec": 1.1488077260000864,
+          "grad_cosine_vs_ev_hard_kkt": 0.9230281614313544,
+          "grad_rel_err_vs_ev_hard_kkt": 0.38821174784888723,
+          "grad_cosine_vs_ev_sparse_soft": 0.923185304276966
+        }
+      },
+      "central_fd_spot_check": null
+    },
+    "2021-11-10": {
+      "date": "2021-11-10",
+      "n_present": 18,
+      "dims": {
+        "n": 2307,
+        "p": 596,
+        "m": 3891
+      },
+      "ev_elim_production_timing": {
+        "one_time_eq_and_sdiag_factor_sec": 0.20732232699810993,
+        "ev_elim_hard_kkt_bwd_sec": 0.20565949199954048,
+        "ev_elim_sparse_soft_bwd_sec": 0.23862637099955464,
+        "ev_elim_sparse_soft_n_cand": 2033,
+        "ev_elim_sparse_soft_n_cand_base": 901,
+        "ev_elim_hard_kkt_grad_norm": 1.0655103969164545,
+        "ev_elim_sparse_soft_grad_norm": 1.0653718866784163,
+        "ev_sparse_vs_ev_hard_cosine": 0.9999989991756485
+      },
+      "solvers": {
+        "hard_kkt_raw": {
+          "solver": "hard_kkt_raw",
+          "status": "error",
+          "error": "RuntimeError: Factor is exactly singular",
+          "n": 2307,
+          "p": 596,
+          "m": 3891,
+          "fwd_sec": 0.042448763000720646,
+          "bwd_sec": 0.0,
+          "total_sec": 0.042448763000720646,
+          "peak_rss_mib": 617.08203125,
+          "peak_vram_mib": 0.0,
+          "extra": {},
+          "subprocess_wall_sec": 1.2552874539978802
+        },
+        "sparse_soft": {
+          "solver": "sparse_soft",
+          "status": "ok",
+          "error": null,
+          "n": 2307,
+          "p": 596,
+          "m": 3891,
+          "fwd_sec": 0.040148550004232675,
+          "bwd_sec": 1.5372769109962974,
+          "total_sec": 1.57742546100053,
+          "peak_rss_mib": 617.08203125,
+          "peak_vram_mib": 0.0,
+          "extra": {
+            "n_cand": 886
+          },
+          "obj": -5840.902510679269,
+          "abs_delta_obj_vs_gurobi": 3.4922431950690225e-06,
+          "rel_delta_x_vs_gurobi": 0.0,
+          "grad_norm": 1.0655085469064494,
+          "subprocess_wall_sec": 2.816477542000939,
+          "grad_cosine_vs_ev_hard_kkt": 0.9999999997415429,
+          "grad_rel_err_vs_ev_hard_kkt": 2.2801930705970003e-05,
+          "grad_cosine_vs_ev_sparse_soft": 0.9999990102614522
+        },
+        "optnet_qpth": {
+          "solver": "optnet_qpth",
+          "status": "ok",
+          "error": null,
+          "n": 2307,
+          "p": 596,
+          "m": 3891,
+          "fwd_sec": 10.559448993000842,
+          "bwd_sec": 0.42063168499589665,
+          "total_sec": 10.980080677996739,
+          "peak_rss_mib": 1320.4765625,
+          "peak_vram_mib": 0.0,
+          "extra": {
+            "device": "cpu_float64",
+            "max_iter": 25
+          },
+          "obj": -5772.818138332057,
+          "abs_delta_obj_vs_gurobi": 68.08436885496849,
+          "rel_delta_x_vs_gurobi": 0.037726393749296566,
+          "grad_norm": 87712696507016.0,
+          "subprocess_wall_sec": 12.118892853999569,
+          "grad_cosine_vs_ev_hard_kkt": -5.103661876879753e-05,
+          "grad_rel_err_vs_ev_hard_kkt": 82319887971861.3,
+          "grad_cosine_vs_ev_sparse_soft": -3.858427175699362e-05
+        },
+        "dqp_official": {
+          "solver": "dqp_official",
+          "status": "ok",
+          "error": null,
+          "n": 2307,
+          "p": 596,
+          "m": 3891,
+          "fwd_sec": 0.032586189001449384,
+          "bwd_sec": 0.06796827699872665,
+          "total_sec": 0.10055446600017603,
+          "peak_rss_mib": 617.08203125,
+          "peak_vram_mib": 0.0,
+          "extra": {
+            "n_active": 696,
+            "non_differentiable_lsq_fallback": true,
+            "stdout_tail": "Set parameter Username\nSet parameter LicenseID to value 2824393\nAcademic license - for non-commercial use only - expires 2027-05-20\nLinear solve failed. Back-propagate using least-squares:  Exception('Weakly active anticipated. Back-propagate using least-squares.')\nUse QP solver to solve least-squares. Users can change solver and tolerances on L1135.\nLSQ residual: 0.03895749344145426\n"
+          },
+          "obj": -5840.902488854001,
+          "abs_delta_obj_vs_gurobi": 1.8333024854655378e-05,
+          "rel_delta_x_vs_gurobi": 1.4605913637470537e-05,
+          "grad_norm": 0.7507886939117868,
+          "subprocess_wall_sec": 1.5958736009997665,
+          "grad_cosine_vs_ev_hard_kkt": 0.8122849363392826,
+          "grad_rel_err_vs_ev_hard_kkt": 0.5931131012395415,
+          "grad_cosine_vs_ev_sparse_soft": 0.8124528419140873
+        },
+        "dxpp_official": {
+          "solver": "dxpp_official",
+          "status": "ok",
+          "error": null,
+          "n": 2307,
+          "p": 596,
+          "m": 3891,
+          "fwd_sec": 0.03475327500200365,
+          "bwd_sec": 0.03257434300030582,
+          "total_sec": 0.06732761800230946,
+          "peak_rss_mib": 617.08203125,
+          "peak_vram_mib": 0.0,
+          "extra": {
+            "beta": 0.0001,
+            "penalty_coeff": 10.0,
+            "stdout_tail": "Set parameter Username\nSet parameter LicenseID to value 2824393\nAcademic license - for non-commercial use only - expires 2027-05-20\n"
+          },
+          "obj": -5840.902488854001,
+          "abs_delta_obj_vs_gurobi": 1.8333024854655378e-05,
+          "rel_delta_x_vs_gurobi": 1.4605913637470537e-05,
+          "grad_norm": 0.9973731398362925,
+          "subprocess_wall_sec": 1.2268552810055553,
+          "grad_cosine_vs_ev_hard_kkt": 0.9251870072526144,
+          "grad_rel_err_vs_ev_hard_kkt": 0.3796670247923706,
+          "grad_cosine_vs_ev_sparse_soft": 0.9252210384207513
+        }
+      },
+      "central_fd_spot_check": null
+    },
+    "2022-01-04": {
+      "date": "2022-01-04",
+      "n_present": 20,
+      "dims": {
+        "n": 2379,
+        "p": 596,
+        "m": 4037
+      },
+      "ev_elim_production_timing": {
+        "one_time_eq_and_sdiag_factor_sec": 0.10791041199991014,
+        "ev_elim_hard_kkt_bwd_sec": 0.18786823000118602,
+        "ev_elim_sparse_soft_bwd_sec": 0.2425846179976361,
+        "ev_elim_sparse_soft_n_cand": 2159,
+        "ev_elim_sparse_soft_n_cand_base": 822,
+        "ev_elim_hard_kkt_grad_norm": 1.9612303986201791,
+        "ev_elim_sparse_soft_grad_norm": 1.9626308450396226,
+        "ev_sparse_vs_ev_hard_cosine": 0.9999955883340483
+      },
+      "solvers": {
+        "hard_kkt_raw": {
+          "solver": "hard_kkt_raw",
+          "status": "error",
+          "error": "RuntimeError: Factor is exactly singular",
+          "n": 2379,
+          "p": 596,
+          "m": 4037,
+          "fwd_sec": 0.04725943799712695,
+          "bwd_sec": 0.0,
+          "total_sec": 0.04725943799712695,
+          "peak_rss_mib": 641.6015625,
+          "peak_vram_mib": 0.0,
+          "extra": {},
+          "subprocess_wall_sec": 1.4106350029978785
+        },
+        "sparse_soft": {
+          "solver": "sparse_soft",
+          "status": "ok",
+          "error": null,
+          "n": 2379,
+          "p": 596,
+          "m": 4037,
+          "fwd_sec": 0.046802803000900894,
+          "bwd_sec": 1.9376627829988138,
+          "total_sec": 1.9844655859997147,
+          "peak_rss_mib": 641.6015625,
+          "peak_vram_mib": 0.0,
+          "extra": {
+            "n_cand": 707
+          },
+          "obj": -9413.20336046743,
+          "abs_delta_obj_vs_gurobi": 2.0372681319713593e-10,
+          "rel_delta_x_vs_gurobi": 0.0,
+          "grad_norm": 1.9612705140572875,
+          "subprocess_wall_sec": 3.263629672997922,
+          "grad_cosine_vs_ev_hard_kkt": 0.9999999995536135,
+          "grad_rel_err_vs_ev_hard_kkt": 3.621002839034699e-05,
+          "grad_cosine_vs_ev_sparse_soft": 0.9999955958629007
+        },
+        "optnet_qpth": {
+          "solver": "optnet_qpth",
+          "status": "ok",
+          "error": null,
+          "n": 2379,
+          "p": 596,
+          "m": 4037,
+          "fwd_sec": 8.585910592999426,
+          "bwd_sec": 0.4324354820055305,
+          "total_sec": 9.018346075004956,
+          "peak_rss_mib": 1422.171875,
+          "peak_vram_mib": 0.0,
+          "extra": {
+            "device": "cpu_float64",
+            "max_iter": 25
+          },
+          "obj": -9365.527554878794,
+          "abs_delta_obj_vs_gurobi": 47.675805588840376,
+          "rel_delta_x_vs_gurobi": 0.04370306003635914,
+          "grad_norm": 1.1157207924372685,
+          "subprocess_wall_sec": 10.178149287996348,
+          "grad_cosine_vs_ev_hard_kkt": 0.7262998833268277,
+          "grad_rel_err_vs_ev_hard_kkt": 0.70517155626031,
+          "grad_cosine_vs_ev_sparse_soft": 0.7267650754948175
+        },
+        "dqp_official": {
+          "solver": "dqp_official",
+          "status": "ok",
+          "error": null,
+          "n": 2379,
+          "p": 596,
+          "m": 4037,
+          "fwd_sec": 0.0334111730044242,
+          "bwd_sec": 0.06097766000311822,
+          "total_sec": 0.09438883300754242,
+          "peak_rss_mib": 641.6015625,
+          "peak_vram_mib": 0.0,
+          "extra": {
+            "n_active": 566,
+            "non_differentiable_lsq_fallback": true,
+            "stdout_tail": "Set parameter Username\nSet parameter LicenseID to value 2824393\nAcademic license - for non-commercial use only - expires 2027-05-20\nLinear solve failed. Back-propagate using least-squares:  Exception('Weakly active anticipated. Back-propagate using least-squares.')\nUse QP solver to solve least-squares. Users can change solver and tolerances on L1135.\nLSQ residual: 0.04745593269860133\n"
+          },
+          "obj": -9413.203354133266,
+          "abs_delta_obj_vs_gurobi": 6.3343686633743346e-06,
+          "rel_delta_x_vs_gurobi": 1.4314449592885501e-05,
+          "grad_norm": 1.2866816098420202,
+          "subprocess_wall_sec": 1.5648818990011932,
+          "grad_cosine_vs_ev_hard_kkt": 0.9219312278482281,
+          "grad_rel_err_vs_ev_hard_kkt": 0.46982038058139747,
+          "grad_cosine_vs_ev_sparse_soft": 0.921619739625611
+        },
+        "dxpp_official": {
+          "solver": "dxpp_official",
+          "status": "ok",
+          "error": null,
+          "n": 2379,
+          "p": 596,
+          "m": 4037,
+          "fwd_sec": 0.03521887699753279,
+          "bwd_sec": 0.04049900300014997,
+          "total_sec": 0.07571787999768276,
+          "peak_rss_mib": 641.6015625,
+          "peak_vram_mib": 0.0,
+          "extra": {
+            "beta": 0.0001,
+            "penalty_coeff": 10.0,
+            "stdout_tail": "Set parameter Username\nSet parameter LicenseID to value 2824393\nAcademic license - for non-commercial use only - expires 2027-05-20\n"
+          },
+          "obj": -9413.203354133266,
+          "abs_delta_obj_vs_gurobi": 6.3343686633743346e-06,
+          "rel_delta_x_vs_gurobi": 1.4314449592885501e-05,
+          "grad_norm": 1.5529202544023188,
+          "subprocess_wall_sec": 1.1858639959973516,
+          "grad_cosine_vs_ev_hard_kkt": 0.9483072286723507,
+          "grad_rel_err_vs_ev_hard_kkt": 0.3538432364560539,
+          "grad_cosine_vs_ev_sparse_soft": 0.9483015205888693
+        }
+      },
+      "central_fd_spot_check": null
+    }
+  },
+  "wall_sec": 81.66076007499942
+}

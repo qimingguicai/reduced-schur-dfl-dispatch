@@ -1,0 +1,174 @@
+{
+  "created_at": "2026-12-21T12:04:09+0800",
+  "zero_opfc_import_passed": true,
+  "all_passed": true,
+  "wall_sec": 63.47332499999902,
+  "T1_raw_iso_ev_and_voll_729d": {
+    "passed": true,
+    "parser_source": "stdlib csv + datetime.fromisoformat (ZERO qp_microgrid_* imports)",
+    "n_oracle_optimal": 729,
+    "normal_703d_max_em_kwh": 7.65697246615364e-13,
+    "extreme_26d_total_em_kwh": 224.29978485850978,
+    "max_excess_window_kwh": 0.0,
+    "max_excess_slot_kwh": 0.0,
+    "max_excess_requested_kwh": 5.88418203051333e-15,
+    "n_disconnected_power_slots": 0,
+    "max_disconnected_abs_kw": 0.0,
+    "max_dc_overflow_kwh": 0.0,
+    "max_min_service_viol": 0.0,
+    "max_energy_eq_err_kwh": 7.283063041541027e-14,
+    "pre_post_clamp_max_err_kw": 0.0,
+    "regression_3_vehicles": {
+      "2021-06-05_ev2377": {
+        "arr_h": 13.2472956012775,
+        "dep_h": 14.666497817889443,
+        "p_max_kw": 11.0,
+        "requested_ac_kwh": 19.60513606831573,
+        "window_deliverable_ac_kwh": 15.611224382731372,
+        "feasible_target_ac_kwh": 15.611224382731372,
+        "scheduled_ac_kwh": 15.611224382472244,
+        "gamma": 0.9999999999834037,
+        "excess_window_kwh": 0.0,
+        "excess_slot_kwh": 0.0,
+        "excess_requested_kwh": 0.0,
+        "disconnected_power_slots": 0,
+        "max_disconnected_abs_kw": 0.0,
+        "dc_overflow_kwh": 0.0,
+        "min_service_viol": 0.0,
+        "energy_eq_err_kwh": 3.907985046680551e-14
+      },
+      "2022-12-10_ev10716": {
+        "arr_h": 11.57246269258861,
+        "dep_h": 12.610407417373333,
+        "p_max_kw": 7.4,
+        "requested_ac_kwh": 14.889072740401854,
+        "window_deliverable_ac_kwh": 7.680790963406946,
+        "feasible_target_ac_kwh": 7.680790963406946,
+        "scheduled_ac_kwh": 7.680790963258373,
+        "gamma": 0.9999999999806599,
+        "excess_window_kwh": 0.0,
+        "excess_slot_kwh": 0.0,
+        "excess_requested_kwh": 0.0,
+        "disconnected_power_slots": 0,
+        "max_disconnected_abs_kw": 0.0,
+        "dc_overflow_kwh": 0.0,
+        "min_service_viol": 0.0,
+        "energy_eq_err_kwh": 2.6645352591003757e-14
+      },
+      "2022-12-26_ev10952": {
+        "arr_h": 9.978239577379167,
+        "dep_h": 14.974441102815833,
+        "p_max_kw": 7.4,
+        "requested_ac_kwh": 12.863105040378727,
+        "window_deliverable_ac_kwh": 36.971891288231326,
+        "feasible_target_ac_kwh": 12.863105040378727,
+        "scheduled_ac_kwh": 12.863105040296894,
+        "gamma": 0.9999999999936382,
+        "excess_window_kwh": 0.0,
+        "excess_slot_kwh": 0.0,
+        "excess_requested_kwh": 0.0,
+        "disconnected_power_slots": 0,
+        "max_disconnected_abs_kw": 0.0,
+        "dc_overflow_kwh": 0.0,
+        "min_service_viol": 0.0,
+        "energy_eq_err_kwh": 0.0
+      }
+    }
+  },
+  "T2_v5_vs_v4_qp_parity_20d": {
+    "passed": true,
+    "n_days": 20,
+    "max_matrix_abs_diff": 0.0
+  },
+  "T3_assumption1_all_fleets": {
+    "passed": true,
+    "n_distinct_fleet_sizes": 19,
+    "fleet_sizes": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "n_range": [
+      1442,
+      2478
+    ],
+    "p_eq": 596,
+    "m_range": [
+      2129,
+      4237
+    ],
+    "global_min_eig_P": 9.999999650641474e-07,
+    "all_rank_596": true,
+    "note": "Exact nominal min_eig(P)=1e-6; tol 1e-9 accounts for float64 eigvalsh roundoff (observed 9.99999965e-07)."
+  },
+  "T4_final_configs_elim_perm": {
+    "passed": true,
+    "n_days_checked_elim": 5,
+    "n_days_checked_reverse_perm": 9,
+    "max_sdiag_rel_err_vs_sparse_lu": 1.0612113820501733e-12,
+    "max_grad_rel_err_final_configs": {
+      "hard_kkt_raw": 6.103544956325876e-07,
+      "hard_pear_norm": 1.4446956803848017e-09,
+      "sparse_soft": 1.6121756800774122e-09,
+      "sparse_gated": 1.612078603863996e-09
+    },
+    "max_reverse_order_9d_sdiag_diff": 0.0
+  },
+  "T5_final_configs_rescaling": {
+    "passed": true,
+    "test_day": "2022-06-15",
+    "alphas": [
+      0.01,
+      100.0
+    ],
+    "n_rows_rescaled": 20,
+    "sparse_m1_max_conf_diff": 1.4155343563970746e-15,
+    "real_gurobi_flips": {
+      "hard_kkt_raw": 0,
+      "hard_pear_raw": 0,
+      "hard_pear_norm": 0,
+      "sparse_soft": 0,
+      "sparse_gated": 0
+    },
+    "real_gurobi_grad_rel_diff": {
+      "hard_kkt_raw": 7.06850369388378e-07,
+      "hard_pear_norm": 3.937534903863006e-12,
+      "sparse_soft": 5.962319193322864e-11,
+      "sparse_gated": 5.830191944407094e-11
+    },
+    "synthetic_residual_raw_pear_flips": 1,
+    "synthetic_residual_norm_pear_flips": 0
+  },
+  "T6_nan_inf_grad_skip_guard": {
+    "passed": true,
+    "params_bitwise_unchanged": true,
+    "cases": {
+      "nan": {
+        "n_grad_nonfinite": 2,
+        "skip_step": true,
+        "did_skip": true
+      },
+      "inf": {
+        "n_grad_nonfinite": 2,
+        "skip_step": true,
+        "did_skip": true
+      }
+    }
+  }
+}
